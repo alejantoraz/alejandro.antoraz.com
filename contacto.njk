@@ -7,10 +7,42 @@ permalink: /contacto/
 
 <div class="cv">
   <h2>contacto</h2>
-  <p><a href="mailto:antoraz@proton.me" target="_blank" rel="noopener noreferrer">antoraz@proton.me</a></p>
+  <form id="formulario">
+    <p><label>Nombre<br><input name="nombre" maxlength="100" required></label></p>
+    <p><label>Tu correo<br><input name="email" type="email" maxlength="200" required></label></p>
+    <p><label>Mensaje<br><textarea name="mensaje" rows="7" maxlength="5000" required></textarea></label></p>
+    <div class="cf-turnstile" data-sitekey="0x4AAAAAAGpvWyRcaDSyRfOx"></div>
+    <p><button type="submit">Enviar</button></p>
+    <p id="estado" role="status"></p>
+  </form>
 
   <h2>rrss</h2>
   <p>Be: <a href="https://www.behance.net/alejantoraz" target="_blank" rel="noopener noreferrer">behance.net/alejantoraz</a></p>
   <p>IG: <a href="https://www.instagram.com/alejantoraz" target="_blank" rel="noopener noreferrer">instagram.com/alejantoraz</a></p>
   <p>Linktr.ee: <a href="https://linktr.ee/alejandroantoraz" target="_blank" rel="noopener noreferrer">linktr.ee/alejandroantoraz</a></p>
 </div>
+
+<style>
+  #formulario input, #formulario textarea { width: 100%; max-width: 32rem; box-sizing: border-box; font: inherit; padding: .4rem; }
+  #formulario button { font: inherit; padding: .4rem 1.2rem; }
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script>
+  const formulario = document.getElementById("formulario");
+  formulario.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const estado = document.getElementById("estado");
+    const boton = formulario.querySelector("button");
+    boton.disabled = true;
+    estado.textContent = "Enviando...";
+    try {
+      const r = await fetch("/api/contacto", { method: "POST", body: new FormData(formulario) });
+      estado.textContent = (await r.json()).mensaje;
+      if (r.ok) formulario.reset();
+    } catch {
+      estado.textContent = "No se ha podido enviar. Inténtalo más tarde.";
+    }
+    if (window.turnstile) turnstile.reset();
+    boton.disabled = false;
+  });
+</script>
