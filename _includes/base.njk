@@ -9,11 +9,11 @@
   {% if proyecto %}
     {% set metaDescripcion = proyecto.descripcionHtml | striptags | truncate(160) %}
   {% elif pagina == "cv" %}
-    {% set metaDescripcion = "Currículum de Alejandro Antoraz Alonso, artista visual y fotógrafo, profesor de Diseño Gráfico en la Escuela de Arte de Valladolid." %}
+    {% set metaDescripcion = "Currículum de Alejandro Antoraz Alonso, ilustrador y artista visual, profesor de Diseño Gráfico en la Escuela de Arte de Valladolid." %}
   {% elif pagina == "contacto" %}
-    {% set metaDescripcion = "Contacto de Alejandro Antoraz Alonso: correo electrónico y redes sociales." %}
+    {% set metaDescripcion = "Contacto de Alejandro Antoraz Alonso: formulario de contacto y redes sociales." %}
   {% else %}
-    {% set metaDescripcion = "Portfolio fotográfico de Alejandro Antoraz Alonso: proyectos personales que exploran el paisaje, el paisanaje y la extrañeza de lo cotidiano." %}
+    {% set metaDescripcion = "Ilustraciones de Alejandro Antoraz Alonso: libros, prensa, publicidad, cómic y proyectos personales." %}
   {% endif %}
   <meta name="description" content="{{ metaDescripcion }}">
   <meta property="og:title" content="{{ title }}">
@@ -29,7 +29,7 @@
     "url": "https://alejandro.antoraz.com",
     "jobTitle": "Ilustrador y artista visual",
     "sameAs": [
-      "https://www.instagram.com/alejantoraz_foto",
+      "https://www.instagram.com/alejantoraz",
       "https://www.behance.net/alejantoraz",
       "https://www.flickr.com/photos/alejantoraz/"
     ]
